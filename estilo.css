@@ -1,0 +1,336 @@
+/*
+ * Calidus: la página principal, los documentos y la 404. (La invitación a una mesa lleva su propio estilo: es la mesa del
+ * juego.) El fondo es el morado del contorno del escudo, para que el casco salga de la página.
+ */
+@font-face {
+  /* Lilita One, de Juan Montoreano: la letra del juego. SIL Open Font License 1.1 (va escrita dentro del archivo). */
+  font-family: 'Lilita One';
+  src: url('/fuentes/lilita-one.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --contorno: #240c36;
+  --casco: #37164d;
+  --oro: #e4a84e;
+  --oro-claro: #fcd87e;
+  --texto: #f1e9f6;
+  --suave: #cbbdd7;
+  --raya: rgba(252, 216, 126, 0.24);
+  --titulo: 'Lilita One', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--contorno);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--texto);
+  font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+img {
+  display: block;
+  height: auto;
+}
+a {
+  color: var(--oro-claro);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+a:focus-visible {
+  outline: 3px solid var(--oro-claro);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection {
+  background: var(--oro);
+  color: var(--contorno);
+}
+
+/* La página principal: el escudo, con la brasa de su llama. */
+.portada {
+  --escudo: 150px;
+  position: relative;
+  padding: 44px 20px 34px;
+  overflow: hidden;
+  text-align: center;
+}
+.portada .otro-idioma {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 10px;
+}
+.brasa {
+  position: absolute;
+  top: calc(44px + var(--escudo) * 0.23);
+  left: 50%;
+  width: calc(var(--escudo) * 3);
+  height: calc(var(--escudo) * 3);
+  margin: calc(var(--escudo) * -1.5) 0 0 calc(var(--escudo) * -1.5);
+  background: radial-gradient(closest-side, rgba(252, 196, 108, 0.5), rgba(226, 134, 62, 0.2) 45%, transparent);
+  animation: brasa 5s ease-in-out infinite;
+}
+@keyframes brasa {
+  0%, 100% { opacity: 0.75; transform: scale(0.96); }
+  30% { opacity: 1; transform: scale(1.04); }
+  48% { opacity: 0.86; transform: scale(1); }
+  70% { opacity: 0.97; transform: scale(1.03); }
+}
+.portada .escudo {
+  position: relative;
+  width: var(--escudo);
+  margin: 0 auto;
+}
+.portada h1 {
+  position: relative;
+  margin: 20px 0 14px;
+}
+.portada h1 img {
+  width: min(64%, 280px);
+  margin: 0 auto;
+}
+.portada p {
+  position: relative;
+  margin: 0;
+  font-size: 1.12rem;
+}
+.portada p[lang] {
+  color: var(--suave);
+}
+
+.salon {
+  width: 100%;
+  background: #0b1830;
+}
+.juego {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.juego h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 28px 20px 18px;
+  font: 400 2.05rem/1.1 var(--titulo);
+}
+.juego h2 img {
+  width: 60px;
+  border-radius: 14px;
+}
+#english {
+  scroll-margin-top: 20px;
+}
+.idiomas {
+  display: grid;
+  gap: 40px;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 20px 64px;
+}
+.idiomas p {
+  margin: 0 0 14px;
+}
+.idiomas .donde {
+  color: var(--oro-claro);
+  font-weight: 700;
+}
+.idiomas .nota {
+  color: var(--suave);
+  font-size: 0.95rem;
+}
+.idiomas ul {
+  margin: 22px 0;
+  padding: 0;
+  border-top: 1px solid var(--raya);
+  list-style: none;
+}
+.idiomas li a {
+  display: block;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--raya);
+}
+@media (min-width: 760px) {
+  .portada {
+    --escudo: 190px;
+  }
+  .portada p {
+    font-size: 1.25rem;
+  }
+  .juego {
+    padding: 0 20px;
+  }
+  .salon {
+    border-radius: 20px;
+    box-shadow: 0 0 0 1px var(--raya), 0 26px 70px rgba(12, 2, 20, 0.7);
+  }
+  .juego h2 {
+    margin: 40px 0 26px;
+    font-size: 2.7rem;
+  }
+  .juego h2 img {
+    width: 76px;
+    border-radius: 18px;
+  }
+  .idiomas {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    padding: 0 0 80px;
+  }
+}
+
+/* Los documentos y la 404. */
+.barra,
+.documento,
+.pie {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.marca img:first-child {
+  width: 35px;
+}
+.marca img:last-child {
+  width: 122px;
+}
+.otro-idioma {
+  padding: 11px 10px;
+}
+.documento {
+  padding-top: 18px;
+  padding-bottom: 30px;
+}
+.documento h1 {
+  margin: 0 0 8px;
+  font: 400 2.15rem/1.12 var(--titulo);
+  text-wrap: balance;
+}
+.documento h2 {
+  margin: 2.1rem 0 0.5rem;
+  color: var(--oro-claro);
+  font-size: 1.28rem;
+  line-height: 1.3;
+}
+.documento p,
+.documento li {
+  max-width: 68ch;
+}
+.documento p {
+  margin: 0 0 0.9rem;
+}
+.documento ul,
+.documento ol {
+  margin: 0 0 0.9rem;
+  padding-left: 1.4rem;
+}
+.documento li {
+  margin: 0.35rem 0;
+}
+.documento li::marker {
+  color: var(--oro);
+}
+.documento .fecha {
+  color: var(--suave);
+}
+.recuadro {
+  margin: 1.5rem 0;
+  padding: 18px 20px 8px;
+  border-radius: 16px;
+  background: var(--casco);
+}
+.recuadro h2 {
+  margin-top: 0;
+}
+.recuadro .correo {
+  margin-bottom: 1.1rem;
+}
+.correo a {
+  display: block;
+  padding: 13px 20px;
+  border-radius: 12px;
+  background: linear-gradient(var(--oro-claro), var(--oro));
+  color: var(--contorno);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.correo a:hover {
+  filter: brightness(1.07);
+}
+.pie {
+  padding-top: 20px;
+  padding-bottom: 48px;
+}
+.pie ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 26px;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--raya);
+  list-style: none;
+}
+.pie a {
+  display: block;
+  padding: 11px 0;
+}
+.pie [aria-current] {
+  color: var(--suave);
+  text-decoration: none;
+}
+@media (min-width: 760px) {
+  .documento h1 {
+    font-size: 2.7rem;
+  }
+  .correo a {
+    display: inline-block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brasa {
+    animation: none;
+  }
+}
+/* Para imprimir la política: en negro sobre blanco. */
+@media print {
+  :root {
+    --contorno: #fff;
+    --casco: #fff;
+    --texto: #000;
+    --suave: #333;
+    --oro-claro: #000;
+    color-scheme: light;
+  }
+  .marca img:last-child,
+  .otro-idioma,
+  .pie {
+    display: none;
+  }
+}

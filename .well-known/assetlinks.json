@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mesadominicana.app",
+      "sha256_cert_fingerprints": [
+        "3D:72:6C:63:99:3E:A7:A7:E3:85:55:C6:75:76:C9:22:6A:14:CD:56:11:98:23:47:F2:79:7C:94:EF:9D:39:AC"
+      ]
+    }
+  }
+]

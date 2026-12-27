@@ -1,0 +1,259 @@
+<!doctype html>
+<!--
+  La invitación a una mesa con amigos: https://calidusgames.github.io/mesa/?c=K7MP4X
+  Enseña el código y abre la app en esa mesa. Hace falta una página porque WhatsApp no deja tocar los enlaces
+  mesadominicana://. Si Android ya comprobó que el enlace es de la app (App Links), la abre directo y esta página ni se ve.
+  Es la mesa del juego: marco de madera, paño azul, cartas y botón amarillo. No pide ni guarda nada.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Te invitaron a una mesa · Mesa Dominicana</title>
+    <meta name="theme-color" content="#c67c22" />
+    <!-- Lo que enseña WhatsApp al mandar el enlace. No sabe el idioma de quien lo recibe: va en los dos. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mesa Dominicana" />
+    <meta property="og:title" content="Te invitaron a una mesa · You’re invited to a table" />
+    <meta property="og:description" content="Toca para entrar a jugar. Tap to join the game." />
+    <meta property="og:image" content="https://calidusgames.github.io/img/invitacion.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preload" href="/fuentes/lilita-one.ttf" as="font" type="font/ttf" crossorigin />
+    <style>
+      @font-face {
+        /* Lilita One, de Juan Montoreano: la letra del juego. SIL Open Font License 1.1. */
+        font-family: 'Lilita One';
+        src: url('/fuentes/lilita-one.ttf') format('truetype');
+        font-display: swap;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      [hidden] { display: none !important; }
+      html { background: #0a1729; color-scheme: dark; -webkit-text-size-adjust: 100%; }
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 9px;
+        display: grid;
+        background: linear-gradient(100deg, #e4b36a, #cd8020 12%, #b86d18 50%, #cd8020 88%, #e4b36a);
+        color: #dce7f3;
+        font: 1rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        text-align: center;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 26px;
+        padding: 22px 16px;
+        border-radius: 12px;
+        background: radial-gradient(ellipse 90% 62% at 50% 40%, #33526f, #223d5c 52%, #0c1a2d);
+        box-shadow: inset 0 0 0 2px #e0bd82, inset 0 0 0 3px #5b3409, inset 0 6px 40px rgba(3, 9, 20, 0.7);
+      }
+      main > div { width: 100%; max-width: 400px; }
+      .marca {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font: 400 1.1rem/1 'Lilita One', system-ui, sans-serif;
+      }
+      .marca img { display: block; width: 44px; height: 44px; border-radius: 11px; }
+      h1 {
+        margin-top: 18px;
+        color: #fff;
+        font: 400 2.05rem/1.1 'Lilita One', system-ui, sans-serif;
+        text-shadow: 0 2px 0 rgba(4, 12, 26, 0.75);
+        text-wrap: balance;
+      }
+      h2 { color: #fff; font: 400 1.15rem/1.2 'Lilita One', system-ui, sans-serif; }
+      .ayuda { margin-top: 14px; text-wrap: pretty; }
+      h2 + .ayuda { margin-top: 6px; }
+
+      /* El código, repartido como una mano de cartas. */
+      .letrero { margin-top: 16px; }
+      #codigo {
+        margin: 10px 0 26px;
+        white-space: nowrap;
+        -webkit-user-select: all;
+        user-select: all;
+      }
+      #codigo span {
+        display: inline-block;
+        width: 15.2%;
+        max-width: 60px;
+        margin: 0 0.7%;
+        padding: 0.12em 0 1.02em;
+        border-radius: 0.2em;
+        background: #fdf9ef no-repeat 50% 89% / 0.56em;
+        box-shadow: 0 0 0 1px rgba(60, 38, 12, 0.35), 0 4px 9px rgba(2, 8, 18, 0.55);
+        color: #1f1e1b;
+        font: 700 clamp(1.7rem, 9.2vw, 2.5rem)/1.12 Georgia, 'Noto Serif', 'Times New Roman', serif;
+        font-variant-numeric: lining-nums;
+      }
+      #codigo span:nth-child(odd) { color: #a3202f; }
+      #codigo span:nth-child(1), #codigo span:nth-child(5) {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23a3202f' d='M12 22C6.500 16.800 2 12.700 2 7.900 2 4.700 4.400 2.500 7.200 2.500c2 0 3.800 1.100 4.800 2.900 1-1.800 2.800-2.900 4.800-2.900 2.800 0 5.200 2.200 5.200 5.400 0 4.800-4.500 8.900-10 14.100z'/%3E%3C/svg%3E");
+      }
+      #codigo span:nth-child(3) {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23a3202f' d='M12 1.500c2.300 4 4.700 7.300 7.800 10.500-3.100 3.200-5.500 6.500-7.800 10.500-2.300-4-4.700-7.300-7.800-10.500C7.300 8.800 9.700 5.500 12 1.500z'/%3E%3C/svg%3E");
+      }
+      #codigo span:nth-child(2), #codigo span:nth-child(6) {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231f1e1b' d='M12 1.500c4 4.500 9.500 7.700 9.500 12.300 0 2.700-2 4.500-4.400 4.500-1.600 0-3-.7-3.900-1.900.2 2.700 1 4.700 2.700 6.100H8.100c1.700-1.400 2.500-3.400 2.700-6.100-.9 1.200-2.300 1.900-3.900 1.900-2.400 0-4.400-1.800-4.400-4.500C2.500 9.200 8 6 12 1.500z'/%3E%3C/svg%3E");
+      }
+      #codigo span:nth-child(4) {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231f1e1b' d='M12 1.500a4.800 4.800 0 0 1 4.200 7.100 4.800 4.800 0 1 1-2.900 7.900c.3 2.600 1.200 4.600 2.800 6H7.900c1.600-1.400 2.500-3.400 2.800-6a4.800 4.800 0 1 1-2.900-7.900A4.800 4.800 0 0 1 12 1.500z'/%3E%3C/svg%3E");
+      }
+      #codigo span:nth-child(1) { rotate: -5deg; translate: 0 7px; }
+      #codigo span:nth-child(2) { rotate: -3deg; translate: 0 2px; }
+      #codigo span:nth-child(3) { rotate: -1deg; }
+      #codigo span:nth-child(4) { rotate: 1deg; }
+      #codigo span:nth-child(5) { rotate: 3deg; translate: 0 2px; }
+      #codigo span:nth-child(6) { rotate: 5deg; translate: 0 7px; }
+      @media (prefers-reduced-motion: no-preference) {
+        #codigo span { animation: repartir 0.42s cubic-bezier(0.2, 0.75, 0.3, 1) backwards; }
+        #codigo span:nth-child(2) { animation-delay: 0.07s; }
+        #codigo span:nth-child(3) { animation-delay: 0.14s; }
+        #codigo span:nth-child(4) { animation-delay: 0.21s; }
+        #codigo span:nth-child(5) { animation-delay: 0.28s; }
+        #codigo span:nth-child(6) { animation-delay: 0.35s; }
+        @keyframes repartir {
+          from { opacity: 0; transform: translateY(-90px) rotate(-24deg); }
+        }
+      }
+
+      .boton {
+        display: block;
+        padding: 15px 18px 19px;
+        border: 2px solid #1c1206;
+        border-radius: 15px;
+        background: linear-gradient(#ffe45c, #ffd42b 49%, #fbb91f 50%, #f7a617);
+        box-shadow: inset 0 -5px 0 #dd7d0c, 0 5px 12px rgba(2, 8, 18, 0.5);
+        color: #2b1a02;
+        font: 400 1.32rem/1.15 'Lilita One', system-ui, sans-serif;
+        text-decoration: none;
+      }
+      .boton:active { translate: 0 2px; filter: brightness(0.94); }
+      .tienda { padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+      .tienda .boton { margin-top: 14px; padding: 11px 16px 15px; font-size: 1.12rem; }
+      footer { font-size: 0.95rem; }
+      footer a { display: inline-block; padding: 11px 9px; color: #ffd95a; text-underline-offset: 0.2em; }
+      a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+      /* El teléfono acostado: el código y el botón a un lado, la ayuda al otro. */
+      @media (orientation: landscape) and (max-height: 520px) {
+        main {
+          display: grid;
+          grid-template: auto auto / minmax(0, 400px) minmax(0, 330px);
+          gap: 0 36px;
+          padding: 10px 20px;
+        }
+        .marca img { width: 32px; height: 32px; border-radius: 8px; }
+        h1 { margin-top: 7px; font-size: 1.55rem; }
+        .letrero { margin-top: 4px; }
+        #codigo { margin: 5px 0 15px; }
+        #codigo span { max-width: 52px; font-size: 2.05rem; }
+        .boton { padding: 10px 16px 14px; }
+        .ayuda { margin-top: 10px; font-size: 0.95rem; }
+        .invitacion { grid-row: 1 / 3; }
+        .tienda { padding-top: 0; border-top: 0; align-self: end; }
+        footer { align-self: start; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="invitacion">
+        <p class="marca"><img src="/img/mesa-dominicana.webp" width="192" height="192" alt="" />Mesa Dominicana</p>
+        <div id="mesa" hidden>
+          <h1 data-en="You’re invited to a table">Te invitaron a una mesa</h1>
+          <p class="letrero" data-en="Table code">Código de la mesa</p>
+          <p id="codigo"></p>
+          <a class="boton" id="abrir" data-en="Open in Mesa Dominicana">Abrir en Mesa Dominicana</a>
+          <p class="ayuda" data-en="Didn’t it open? In the app, go to Tres y Dos, tap “Join with a code” and type it.">
+            ¿No se abrió? En la app, entra a Tres y Dos, toca «Unirme con código» y escríbelo.
+          </p>
+        </div>
+        <div id="incompleto" hidden>
+          <h1 data-en="This link is incomplete">Este enlace está incompleto</h1>
+          <p class="ayuda" data-en="Ask for it again. Or ask for the table code, which has 6 letters and numbers: in the app, go to Tres y Dos, tap “Join with a code” and type it.">
+            Pide que te lo manden otra vez. O pide el código de la mesa, que tiene 6 letras y números: en la app, entra a Tres y Dos,
+            toca «Unirme con código» y escríbelo.
+          </p>
+        </div>
+        <noscript>
+          <h1>Te invitaron a una mesa</h1>
+          <p class="ayuda">
+            El código de la mesa son las 6 letras y números del final del enlace. En la app, entra a Tres y Dos, toca «Unirme con código»
+            y escríbelo.
+          </p>
+          <p class="ayuda" lang="en">
+            The table code is the 6 letters and numbers at the end of the link. In the app, go to Tres y Dos, tap “Join with a code” and
+            type it.
+          </p>
+        </noscript>
+      </div>
+
+      <div class="tienda">
+        <h2 data-en="Don’t have the game yet?">¿Todavía no tienes el juego?</h2>
+        <p class="ayuda" id="pronto" data-en="It’s for Android phones. Coming soon to Google Play. Once you install it, tap the link again.">
+          Es para teléfonos Android. Muy pronto en Google Play. Cuando lo instales, vuelve a tocar el enlace.
+        </p>
+        <p class="ayuda" id="ya" data-en="It’s for Android phones. Install it and tap the link again." hidden>
+          Es para teléfonos Android. Instálalo y vuelve a tocar el enlace.
+        </p>
+        <a class="boton" id="tienda" data-en="Get it on Google Play" hidden>Conseguirlo en Google Play</a>
+      </div>
+
+      <footer>
+        <a href="/">Calidus</a>
+        <a href="mailto:calidusgames@gmail.com">calidusgames@gmail.com</a>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        // Cuando el juego esté en Google Play, pega aquí su dirección, entre las comillas. Sale el botón solo.
+        var GOOGLE_PLAY = '';
+
+        function $(id) {
+          return document.getElementById(id);
+        }
+        // Como la app: en español si el teléfono está en español; si no, en inglés.
+        if (!/^es\b/i.test(navigator.language || 'es')) {
+          document.documentElement.lang = 'en';
+          document.title = 'You’re invited to a table · Mesa Dominicana';
+          document.querySelectorAll('[data-en]').forEach(function (e) {
+            e.textContent = e.getAttribute('data-en');
+          });
+        }
+
+        var codigo = ((/[?&]c=([^&]*)/.exec(location.search) || [])[1] || '').toUpperCase();
+        // Las letras de un código: las mismas que en la app (LETRAS_CODIGO).
+        var bueno = /^[BCDFGHJKMNPQRTWXYZ2346789]{6}$/.test(codigo);
+        if (bueno) {
+          codigo.split('').forEach(function (letra) {
+            var carta = document.createElement('span');
+            carta.textContent = letra;
+            $('codigo').appendChild(carta);
+          });
+          $('abrir').href = 'mesadominicana://mesa/' + codigo;
+        }
+        $(bueno ? 'mesa' : 'incompleto').hidden = false;
+
+        if (GOOGLE_PLAY) {
+          $('tienda').href = GOOGLE_PLAY;
+          $('tienda').hidden = $('ya').hidden = false;
+          $('pronto').hidden = true;
+        }
+      })();
+    </script>
+  </body>
+</html>
