@@ -25,6 +25,7 @@
     <meta property="og:image" content="https://calidusgames.github.io/img/invitacion.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mesa Dominicana: te invitaron a una mesa. You’re invited to a table." />
     <link rel="icon" href="/favicon.ico" />
     <link rel="preload" href="/fuentes/lilita-one.ttf" as="font" type="font/ttf" crossorigin />
     <style>
@@ -172,7 +173,15 @@
   <body>
     <main>
       <div class="invitacion">
-        <p class="marca"><img src="/img/mesa-dominicana.webp" width="192" height="192" alt="" />Mesa Dominicana</p>
+        <p class="marca">
+          <img
+            src="/img/mesa-dominicana.webp"
+            width="192"
+            height="192"
+            alt="Ícono del juego: tres cartas y un escudo con la bandera dominicana"
+            data-en-alt="Game icon: three cards and a shield with the Dominican flag"
+          />Mesa Dominicana
+        </p>
         <div id="mesa" hidden>
           <h1 data-en="You’re invited to a table">Te invitaron a una mesa</h1>
           <p class="letrero" data-en="Table code">Código de la mesa</p>
@@ -232,6 +241,9 @@
           document.title = 'You’re invited to a table · Mesa Dominicana';
           document.querySelectorAll('[data-en]').forEach(function (e) {
             e.textContent = e.getAttribute('data-en');
+          });
+          document.querySelectorAll('[data-en-alt]').forEach(function (e) {
+            e.alt = e.getAttribute('data-en-alt');
           });
         }
 

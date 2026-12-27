@@ -28,6 +28,12 @@ html {
   background: var(--contorno);
   -webkit-text-size-adjust: 100%;
 }
+@media (prefers-reduced-motion: no-preference) {
+  /* Se ve bajar hasta la parte en inglés. */
+  html {
+    scroll-behavior: smooth;
+  }
+}
 body {
   margin: 0;
   color: var(--texto);
@@ -107,9 +113,6 @@ a:focus-visible {
   margin: 0;
   font-size: 1.12rem;
 }
-.portada p[lang] {
-  color: var(--suave);
-}
 
 .salon {
   width: 100%;
@@ -131,37 +134,53 @@ a:focus-visible {
   width: 60px;
   border-radius: 14px;
 }
-#english {
-  scroll-margin-top: 20px;
-}
-.idiomas {
+.ficha {
   display: grid;
-  gap: 40px;
+  gap: 8px;
   max-width: 940px;
   margin: 0 auto;
   padding: 0 20px 64px;
 }
-.idiomas p {
+.ficha p {
   margin: 0 0 14px;
 }
-.idiomas .donde {
+.ficha .donde {
   color: var(--oro-claro);
   font-weight: 700;
 }
-.idiomas .nota {
+.ficha .nota {
   color: var(--suave);
   font-size: 0.95rem;
 }
-.idiomas ul {
-  margin: 22px 0;
+.ficha ul {
+  margin: 6px 0 22px;
   padding: 0;
   border-top: 1px solid var(--raya);
   list-style: none;
 }
-.idiomas li a {
+.ficha li a {
   display: block;
   padding: 11px 2px;
   border-bottom: 1px solid var(--raya);
+}
+
+/*
+ * La parte en inglés: otra vez de principio a fin, en su propia franja. Llena la pantalla para que, al saltar a ella, quede
+ * arriba del todo y no se vea nada del español.
+ */
+.ingles {
+  min-height: 100vh;
+  border-top: 4px solid var(--oro);
+  background: var(--casco);
+}
+.ingles .barra {
+  max-width: 1080px;
+}
+.ingles .lema {
+  margin: 14px 20px 26px;
+  font: 400 1.7rem/1.15 var(--titulo);
+  text-align: center;
+  text-wrap: balance;
 }
 @media (min-width: 760px) {
   .portada {
@@ -185,10 +204,14 @@ a:focus-visible {
     width: 76px;
     border-radius: 18px;
   }
-  .idiomas {
-    grid-template-columns: 1fr 1fr;
+  .ficha {
+    grid-template-columns: 1.2fr 1fr;
     gap: 64px;
     padding: 0 0 80px;
+  }
+  .ingles .lema {
+    margin: 18px 20px 34px;
+    font-size: 2.3rem;
   }
 }
 
